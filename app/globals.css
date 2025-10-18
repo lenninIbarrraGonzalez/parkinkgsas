@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
+/* ============================================================================ */
+/* VARIABLES CSS - SISTEMA DE DISEÑO DUAL THEME (COSMIC NIGHT)                */
+/* ============================================================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* MODO CLARO - COSMIC DAY */
+  --bg-primary: #ffffff;
+  --bg-secondary: #fafafa;
+  --bg-tertiary: #f5f5f5;
+
+  --border: #e5e5e5;
+  --border-hover: #cccccc;
+
+  --fg-primary: #1a1a1a;
+  --fg-secondary: #666666;
+  --fg-tertiary: #999999;
+
+  --accent-cyan: #0891b2;
+  --accent-purple: #9333ea;
+  --accent-magenta: #db2777;
+  --accent-blue: #2563eb;
+
+  /* Estados */
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --info: #33d9ff;
+}
+
+.dark {
+  /* MODO OSCURO - COSMIC NIGHT */
+  --bg-primary: #121212;
+  --bg-secondary: #1a1a1a;
+  --bg-tertiary: #212121;
+
+  --border: #333333;
+  --border-hover: #4d4d4d;
+
+  --fg-primary: #fafafa;
+  --fg-secondary: #b3b3b3;
+  --fg-tertiary: #808080;
+
+  --accent-cyan: #33d9ff;
+  --accent-purple: #a855f7;
+  --accent-magenta: #f72585;
+  --accent-blue: #3b82f6;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--fg-primary);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: var(--bg-primary);
+  color: var(--fg-primary);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hover);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fg-tertiary);
 }

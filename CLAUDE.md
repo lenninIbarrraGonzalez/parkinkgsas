@@ -71,3 +71,5 @@ app/
 public/               # Static assets (SVG icons)
 ```
 
+¡IMPORTANTE!: HAGA ESTO PARA TODO EL CÓDIGO.
+cada vez que ingrese un nuevo prompt con indicaciones de desarrollo guardalo en un archivo prompt-proyect.md en la carpeta claude
