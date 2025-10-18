@@ -7,7 +7,9 @@ import { useTenant } from '@/hooks/useTenant';
 import { Card, CardContent } from '@/components/ui/card';
 import { StatCard } from '@/components/ui/stat-card';
 import { Badge } from '@/components/ui/badge';
-import { Car, DollarSign, Users, TrendingUp } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { AdminNav } from '@/components/admin/admin-nav';
+import { Car, DollarSign, Users, TrendingUp, UserPlus, Calendar, BarChart3 } from 'lucide-react';
 import {
   getVehiculosActivosByParqueadero,
   getTransaccionesByParqueadero,
@@ -49,15 +51,34 @@ export default function AdminDashboard() {
   const capacidadInfo = calcularCapacidad(parqueadero.capacidad, vehiculosActivos.length);
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold text-[#1a1a1a] dark:text-white mb-2">
-          Dashboard - {parqueadero.nombre}
-        </h1>
-        <p className="text-[#666666] dark:text-[#b3b3b3]">
-          Vista general de tu parqueadero
-        </p>
-      </div>
+    <>
+      <AdminNav />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-bold bg-gradient-to-r from-[#33d9ff] to-[#a855f7] bg-clip-text text-transparent mb-2">
+              Dashboard Administrativo
+            </h1>
+            <p className="text-[#666666] dark:text-[#b3b3b3]">
+              Vista general de tu parqueadero
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={() => router.push('/admin/empleados')} variant="primary" size="sm">
+              <UserPlus className="w-4 h-4 mr-2" />
+              Nuevo Empleado
+            </Button>
+            <Button onClick={() => router.push('/admin/mensualidades')} variant="secondary" size="sm">
+              <Calendar className="w-4 h-4 mr-2" />
+              Mensualidad
+            </Button>
+            <Button onClick={() => router.push('/admin/reportes')} variant="secondary" size="sm">
+              <BarChart3 className="w-4 h-4 mr-2" />
+              Reportes
+            </Button>
+          </div>
+        </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <StatCard
@@ -171,6 +192,7 @@ export default function AdminDashboard() {
           </div>
         </CardContent>
       </Card>
-    </div>
+      </div>
+    </>
   );
 }
