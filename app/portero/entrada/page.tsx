@@ -9,7 +9,8 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { PorteroNav } from '@/components/portero/portero-nav';
 import { Breadcrumbs } from '@/components/portero/breadcrumbs';
-import { Car, CheckCircle, AlertCircle } from 'lucide-react';
+import { TicketImprimible } from '@/components/portero/ticket-imprimible';
+import { Car, CheckCircle, AlertCircle, Printer } from 'lucide-react';
 import {
   addVehiculo,
   getMensualidadActivaByPlaca,
@@ -123,6 +124,10 @@ export default function RegistrarEntrada() {
     setError('');
   };
 
+  const handleImprimir = () => {
+    window.print();
+  };
+
   if (vehiculoRegistrado) {
     return (
       <>
@@ -178,18 +183,28 @@ export default function RegistrarEntrada() {
               </div>
             </div>
 
-            <div className="flex gap-4">
-              <Button onClick={handleNuevoRegistro} variant="primary" className="flex-1">
-                Registrar Otro Vehiculo
+            <div className="space-y-3">
+              <Button onClick={handleImprimir} variant="primary" className="w-full" size="lg">
+                <Printer className="w-5 h-5 mr-2" />
+                Imprimir Ticket
               </Button>
-              <Button onClick={() => router.push('/portero')} variant="secondary" className="flex-1">
-                Ir al Dashboard
-              </Button>
+
+              <div className="flex gap-4">
+                <Button onClick={handleNuevoRegistro} variant="secondary" className="flex-1">
+                  Registrar Otro Vehiculo
+                </Button>
+                <Button onClick={() => router.push('/portero')} variant="secondary" className="flex-1">
+                  Ir al Dashboard
+                </Button>
+              </div>
             </div>
           </CardContent>
         </Card>
           </div>
         </div>
+
+        {/* Componente de ticket para impresión (oculto en pantalla) */}
+        <TicketImprimible vehiculo={vehiculoRegistrado} parqueadero={parqueadero} />
       </>
     );
   }
